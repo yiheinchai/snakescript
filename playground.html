@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>snakescript playground — Python in the browser</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --ink:#e6edf3; --muted:#8b949e;
+          --accent:#3fb950; --err:#f85149; --blue:#58a6ff; }
+  * { box-sizing:border-box; }
+  html,body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+         display:flex; flex-direction:column; }
+  header { padding:10px 16px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0; font-family:system-ui,sans-serif; font-weight:600; }
+  header .py { color:var(--blue); } header .js { color:var(--accent); }
+  header .sub { color:var(--muted); font-size:12px; font-family:system-ui,sans-serif; }
+  header .ex { margin-left:auto; display:flex; gap:6px; }
+  button { font:inherit; font-size:12px; background:var(--panel); color:var(--ink); border:1px solid var(--line);
+           border-radius:6px; padding:5px 10px; cursor:pointer; }
+  button:hover { border-color:var(--muted); }
+  button.on { background:#1f6feb33; border-color:var(--blue); color:var(--blue); }
+  main { flex:1; display:grid; grid-template-columns:1fr 1fr; min-height:0; }
+  .pane { display:flex; flex-direction:column; min-width:0; min-height:0; }
+  .pane + .pane { border-left:1px solid var(--line); }
+  .pane .label { padding:6px 12px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);
+                 border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px; }
+  textarea { flex:1; width:100%; background:var(--bg); color:var(--ink); border:0; outline:0; resize:none;
+             padding:12px 14px; font:13px/1.6 ui-monospace,Menlo,monospace; tab-size:4; white-space:pre; }
+  iframe { flex:1; width:100%; border:0; background:#fff; }
+  pre#js { flex:1; margin:0; overflow:auto; padding:12px 14px; color:#c9d1d9; font-size:12.5px; white-space:pre;
+           background:var(--bg); }
+  #status { font-size:11px; }
+  #status.ok { color:var(--accent); } #status.bad { color:var(--err); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="py">snake</span><span class="js">script</span> playground</h1>
+  <span class="sub">Type Python on the left — it transpiles to JS and runs on the right. Entirely client-side (works on GitHub Pages).</span>
+  <span class="ex">
+    <button data-ex="counter">counter</button>
+    <button data-ex="list">list + map</button>
+    <button data-ex="fetch">fetch</button>
+    <button id="toggleJs">show JS</button>
+  </span>
+</header>
+<main>
+  <section class="pane">
+    <div class="label">app.py — snakescript <span id="status" class="ok">ready</span></div>
+    <textarea id="src" spellcheck="false" autocomplete="off"></textarea>
+  </section>
+  <section class="pane">
+    <div class="label">preview</div>
+    <iframe id="preview" sandbox="allow-scripts allow-modals"></iframe>
+    <pre id="js" class="hidden"></pre>
+  </section>
+</main>
+
+<script src="src/snakescript.js"></script>
+<script>
+const SNAKE_URL = new URL("src/snakescript.js", location.href).href;
+const srcEl = document.getElementById("src");
+const statusEl = document.getElementById("status");
+const previewEl = document.getElementById("preview");
+const jsEl = document.getElementById("js");
+
+const EXAMPLES = {
+  counter:
+`# This is Python — but the API is exactly browser JavaScript.
+count = 0
+
+def render():
+    document.getElementById("app").innerHTML = f"""
+      <h1 style="font:600 40px system-ui">Count: {count}</h1>
+      <button id="inc">+1</button>
+      <button id="dec">-1</button>
+      <button id="reset">reset</button>
+    """
+    document.getElementById("inc").addEventListener("click", lambda e: bump(1))
+    document.getElementById("dec").addEventListener("click", lambda e: bump(-1))
+    document.getElementById("reset").addEventListener("click", lambda e: reset())
+
+def bump(n):
+    global count
+    count += n
+    render()
+
+def reset():
+    global count
+    count = 0
+    render()
+
+render()
+`,
+  list:
+`# list comprehensions, .map / .filter, f-strings — all JS APIs.
+fruits = ["apple", "banana", "cherry", "date", "elderberry"]
+
+rows = fruits.filter(lambda f: len(f) > 4).map(lambda f: f"<li>{f} — {len(f)} letters</li>")
+
+document.getElementById("app").innerHTML = f"""
+  <h2 style="font-family:system-ui">Long fruits</h2>
+  <ul>{rows.join("")}</ul>
+"""
+console.log("rendered", len(rows), "items")
+`,
+  fetch:
+`# async / await and fetch, straight from Python.
+async def load():
+    document.getElementById("app").innerHTML = "<p>loading…</p>"
+    try:
+        res = await fetch("https://api.github.com/repos/yiheinchai/snakescript")
+        data = await res.json()
+        document.getElementById("app").innerHTML = f"""
+          <h2 style="font-family:system-ui">{data["full_name"]}</h2>
+          <p>★ {data["stargazers_count"]} &nbsp; forks {data["forks_count"]}</p>
+          <p style="color:#666">{data["description"] or ""}</p>
+        """
+    except Exception as e:
+        document.getElementById("app").innerHTML = f"<p style='color:red'>error: {e}</p>"
+
+load()
+`,
+};
+
+function buildSrcdoc() {
+  return [
+    "<!doctype html><html><head><meta charset='utf-8'>",
+    "<style>body{font-family:system-ui,sans-serif;margin:0;padding:18px;color:#111}button{font:inherit;margin:4px 6px 0 0;padding:6px 12px;border:1px solid #ccc;border-radius:6px;background:#f6f6f6;cursor:pointer}</style>",
+    "<scr" + "ipt src='" + SNAKE_URL + "'></scr" + "ipt>",
+    "</head><body><div id='app'></div>",
+    "<scr" + "ipt>",
+    "window.addEventListener('message', function (e) {",
+    "  if (!e.data || e.data.type !== 'ss-run') return;",
+    "  try { window.snakescript.run(e.data.code, { filename: 'playground' }); }",
+    "  catch (err) { document.getElementById('app').innerHTML = \"<pre style='color:#c00;white-space:pre-wrap'>\" + String(err && err.message || err) + \"</pre>\"; }",
+    "});",
+    "parent.postMessage({ type: 'ss-ready' }, '*');",
+    "</scr" + "ipt></body></html>",
+  ].join("\n");
+}
+
+let pendingCode = "";
+window.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "ss-ready") {
+    previewEl.contentWindow.postMessage({ type: "ss-run", code: pendingCode }, "*");
+  }
+});
+
+let timer = null;
+function update() {
+  const code = srcEl.value;
+  // validate + show transpiled JS using the parent's transpiler
+  try {
+    const js = snakescript.transpile(code, { filename: "playground" });
+    jsEl.textContent = js;
+    statusEl.textContent = "✓ transpiled";
+    statusEl.className = "ok";
+  } catch (err) {
+    statusEl.textContent = "✗ " + (err.message || err);
+    statusEl.className = "bad";
+    // still try to run (runtime will surface), but skip if it's a hard syntax error
+  }
+  // (re)load the preview iframe fresh, then post the code once it's ready
+  pendingCode = code;
+  previewEl.srcdoc = buildSrcdoc();
+}
+
+srcEl.addEventListener("input", () => {
+  if (timer) clearTimeout(timer);
+  timer = setTimeout(update, 350);
+});
+
+// example buttons
+document.querySelectorAll("button[data-ex]").forEach((b) => {
+  b.addEventListener("click", () => { srcEl.value = EXAMPLES[b.dataset.ex]; update(); });
+});
+document.getElementById("toggleJs").addEventListener("click", (e) => {
+  const showing = jsEl.classList.toggle("hidden") === false;
+  previewEl.classList.toggle("hidden", showing);
+  e.target.classList.toggle("on", showing);
+  e.target.textContent = showing ? "show preview" : "show JS";
+});
+
+// boot
+srcEl.value = EXAMPLES.counter;
+update();
+</script>
+</body>
+</html>

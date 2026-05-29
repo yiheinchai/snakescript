@@ -1681,8 +1681,11 @@
     const indirectEval = eval;
     // install prelude once, then run user code at global scope (so def/var become global)
     indirectEval(PRELUDE);
+    // name the transpiled code so it appears as a source file in DevTools (breakpoints, stepping)
+    const name = (opts && opts.filename) || "inline";
+    const tagged = js + "\n//# sourceURL=snakescript/" + name.replace(/[^\w./-]/g, "_") + ".js\n";
     try {
-      indirectEval(js);
+      indirectEval(tagged);
     } catch (e) {
       console.error("[snakescript] runtime error in " + ((opts && opts.filename) || "inline") + ":", e);
       throw e;

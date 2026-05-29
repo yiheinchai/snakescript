@@ -2,7 +2,6 @@
   "name": "snakescript",
   "version": "0.1.0",
   "description": "Write Python syntax inside <script type=\"text/python\"> and run it in the browser as a 1:1 replacement for JavaScript. A purely syntactic Python->JS transpiler — every DOM/browser API token passes through unchanged.",
-  "type": "module",
   "bin": { "ssc": "bin/ssc.mjs" },
   "scripts": {
     "test": "node test/transpiler.test.mjs",

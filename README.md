@@ -35,6 +35,10 @@ application logic — quiz engine, exam simulator, spaced-repetition flashcards,
 stations, analytics, a command palette — **written entirely in Python** and transpiled to
 JS at load. (`index.original.html` keeps the original JavaScript for comparison.)
 
+**Playground:** https://yiheinchai.github.io/snakescript/playground.html — edit Python in
+the browser and watch it run live. Transpilation is client-side, so this works on static
+hosting (GitHub Pages) with no server.
+
 ## How it works
 
 `src/snakescript.js` is a single dependency-free file. Loaded via a `<script>` tag, on
@@ -71,7 +75,14 @@ node bin/ssc.mjs app.py --run
 
 # serve the demo locally (then open http://localhost:8000/)
 python3 -m http.server 8000
+
+# dev server with live-reload: edit any .py/.html and the browser refreshes on save
+node dev.mjs            # http://localhost:8000
 ```
+
+The transpiler runs at load with no build step, so the dev loop is just **edit → save →
+reload** (`node dev.mjs` automates the reload). The transpiled output is tagged with
+`//# sourceURL`, so it appears as a named source in DevTools for breakpoints/stepping.
 
 In a page:
 
