@@ -1,0 +1,23 @@
+{
+  "name": "snakescript-highlight",
+  "displayName": "snakescript — Python in HTML",
+  "description": "Pylance-like highlighting for Python inside <script type=\"text/python\"> (snakescript) blocks in HTML: TextMate base layer + a semantic token provider.",
+  "version": "0.1.0",
+  "publisher": "snakescript",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:html"],
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "inline.snakescript",
+        "path": "./syntaxes/snakescript-injection.json",
+        "injectTo": ["text.html.basic", "text.html.derivative"],
+        "embeddedLanguages": {
+          "meta.embedded.block.python": "python"
+        }
+      }
+    ]
+  }
+}

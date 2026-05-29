@@ -1,0 +1,218 @@
+[
+ {
+  "question_id": "pm1",
+  "question": "A 65-year-old man presents with central crushing chest pain radiating to the left arm, sweating and nausea for 40 minutes. What is the single most likely diagnosis?",
+  "options": [
+   "",
+   "Myocardial infarction",
+   "Musculoskeletal chest pain",
+   "Pericarditis",
+   "Pulmonary embolism",
+   "Aortic dissection"
+  ],
+  "correct_answer": "1",
+  "category": "4",
+  "question_notes": "Passmed teaching note for Acute coronary syndrome.",
+  "title": "Acute coronary syndrome",
+  "body": "<p>Background reading on Acute coronary syndrome.</p>",
+  "column_array": [
+   "id",
+   "90",
+   "20",
+   "15",
+   "10",
+   "8"
+  ],
+  "num_of_options": 5,
+  "number_attempts": "120"
+ },
+ {
+  "question_id": "pm2",
+  "question": "A 22-year-old woman with known asthma presents with worsening wheeze, unable to complete sentences, SpO2 92% on air. What is the single most likely diagnosis?",
+  "options": [
+   "",
+   "Acute severe asthma",
+   "Pericarditis",
+   "Pulmonary embolism",
+   "Aortic dissection",
+   "Stable angina"
+  ],
+  "correct_answer": "1",
+  "category": "4",
+  "question_notes": "Passmed teaching note for Asthma exacerbation.",
+  "title": "Asthma exacerbation",
+  "body": "<p>Background reading on Asthma exacerbation.</p>",
+  "column_array": [
+   "id",
+   "90",
+   "20",
+   "15",
+   "10",
+   "8"
+  ],
+  "num_of_options": 5,
+  "number_attempts": "129"
+ },
+ {
+  "question_id": "pm3",
+  "question": "A 58-year-old man with alcohol excess presents with haematemesis and melaena, HR 110, BP 96/60. What is the single most likely diagnosis?",
+  "options": [
+   "",
+   "Variceal haemorrhage",
+   "Pulmonary embolism",
+   "Aortic dissection",
+   "Stable angina",
+   "Costochondritis"
+  ],
+  "correct_answer": "1",
+  "category": "4",
+  "question_notes": "Passmed teaching note for Upper GI bleed.",
+  "title": "Upper GI bleed",
+  "body": "<p>Background reading on Upper GI bleed.</p>",
+  "column_array": [
+   "id",
+   "90",
+   "20",
+   "15",
+   "10",
+   "8"
+  ],
+  "num_of_options": 5,
+  "number_attempts": "138"
+ },
+ {
+  "question_id": "pm4",
+  "question": "A 19-year-old with T1DM presents drowsy, Kussmaul breathing, ketones +++, glucose 28 mmol/L. What is the single most likely diagnosis?",
+  "options": [
+   "",
+   "Diabetic ketoacidosis",
+   "Aortic dissection",
+   "Stable angina",
+   "Costochondritis",
+   "Pneumonia"
+  ],
+  "correct_answer": "1",
+  "category": "9",
+  "question_notes": "Passmed teaching note for Diabetic emergency.",
+  "title": "Diabetic emergency",
+  "body": "<p>Background reading on Diabetic emergency.</p>",
+  "column_array": [
+   "id",
+   "90",
+   "20",
+   "15",
+   "10",
+   "8"
+  ],
+  "num_of_options": 5,
+  "number_attempts": "147"
+ },
+ {
+  "question_id": "pm5",
+  "question": "A 72-year-old presents with sudden right-sided weakness and expressive dysphasia, onset 90 minutes ago. What is the single most likely diagnosis?",
+  "options": [
+   "",
+   "Ischaemic stroke",
+   "Stable angina",
+   "Costochondritis",
+   "Pneumonia",
+   "Gastro-oesophageal reflux disease"
+  ],
+  "correct_answer": "1",
+  "category": "4",
+  "question_notes": "Passmed teaching note for Acute stroke.",
+  "title": "Acute stroke",
+  "body": "<p>Background reading on Acute stroke.</p>",
+  "column_array": [
+   "id",
+   "90",
+   "20",
+   "15",
+   "10",
+   "8"
+  ],
+  "num_of_options": 5,
+  "number_attempts": "156"
+ },
+ {
+  "question_id": "pm6",
+  "question": "An 80-year-old on ramipril presents with reduced urine output and creatinine rise after a diarrhoeal illness. What is the single most likely diagnosis?",
+  "options": [
+   "",
+   "Pre-renal acute kidney injury",
+   "Costochondritis",
+   "Pneumonia",
+   "Gastro-oesophageal reflux disease",
+   "Musculoskeletal chest pain"
+  ],
+  "correct_answer": "1",
+  "category": "4",
+  "question_notes": "Passmed teaching note for AKI.",
+  "title": "AKI",
+  "body": "<p>Background reading on AKI.</p>",
+  "column_array": [
+   "id",
+   "90",
+   "20",
+   "15",
+   "10",
+   "8"
+  ],
+  "num_of_options": 5,
+  "number_attempts": "165"
+ },
+ {
+  "question_id": "pm7",
+  "question": "A 35-year-old vegetarian woman has fatigue, glossitis, MCV 110 fL and low B12. What is the single most likely diagnosis?",
+  "options": [
+   "",
+   "Megaloblastic anaemia",
+   "Pneumonia",
+   "Gastro-oesophageal reflux disease",
+   "Musculoskeletal chest pain",
+   "Pericarditis"
+  ],
+  "correct_answer": "1",
+  "category": "4",
+  "question_notes": "Passmed teaching note for Anaemia.",
+  "title": "Anaemia",
+  "body": "<p>Background reading on Anaemia.</p>",
+  "column_array": [
+   "id",
+   "90",
+   "20",
+   "15",
+   "10",
+   "8"
+  ],
+  "num_of_options": 5,
+  "number_attempts": "174"
+ },
+ {
+  "question_id": "pm8",
+  "question": "A 70-year-old care-home resident has fever, confusion, HR 120, BP 88/50 and a productive cough. What is the single most likely diagnosis?",
+  "options": [
+   "",
+   "Septic shock",
+   "Gastro-oesophageal reflux disease",
+   "Musculoskeletal chest pain",
+   "Pericarditis",
+   "Pulmonary embolism"
+  ],
+  "correct_answer": "1",
+  "category": "4",
+  "question_notes": "Passmed teaching note for Sepsis.",
+  "title": "Sepsis",
+  "body": "<p>Background reading on Sepsis.</p>",
+  "column_array": [
+   "id",
+   "90",
+   "20",
+   "15",
+   "10",
+   "8"
+  ],
+  "num_of_options": 5,
+  "number_attempts": "183"
+ }
+]

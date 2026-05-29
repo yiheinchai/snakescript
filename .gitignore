@@ -1,0 +1,5 @@
+node_modules/
+verify-screenshot.png
+.DS_Store
+*.log
+chunks/_combined.py

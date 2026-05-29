@@ -1,0 +1,8 @@
+{
+ "name": "Chest Pain History",
+ "topic": "Cardiology",
+ "category": "History",
+ "student": "<h3>Candidate Instructions</h3><p>You are an FY1 in clinic. Take a focused history for this Chest Pain History station in 8 minutes.</p><ul><li>Establish rapport</li><li>Explore the presenting complaint</li><li>Summarise and form a plan</li></ul>",
+ "examiner": "<h3>Examiner Mark Scheme</h3><ul><li>Introduction & consent</li><li>Open question, then focused</li><li>Red flags screened</li><li>ICE explored</li><li>Clear summary</li></ul>",
+ "patient": "<h3>Patient/Actor Brief</h3><p>You are presenting with symptoms relevant to Cardiology. Answer questions naturally; reveal ICE only if asked.</p>"
+}

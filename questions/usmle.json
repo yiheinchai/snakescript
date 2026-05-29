@@ -1,0 +1,274 @@
+[
+ {
+  "questionId": "us1",
+  "questionText": "A 65-year-old man presents with central crushing chest pain radiating to the left arm, sweating and nausea for 40 minutes. Which of the following is the best next step / most likely diagnosis?",
+  "answerChoiceList": [
+   {
+    "choice": "Gastro-oesophageal reflux disease",
+    "correctTaken": 12
+   },
+   {
+    "choice": "Myocardial infarction",
+    "correctTaken": 140
+   },
+   {
+    "choice": "Pericarditis",
+    "correctTaken": 8
+   },
+   {
+    "choice": "Pulmonary embolism",
+    "correctTaken": 9
+   },
+   {
+    "choice": "Aortic dissection",
+    "correctTaken": 10
+   }
+  ],
+  "correctAnswer": "2",
+  "explanationText": "The correct answer is Myocardial infarction. Reasoning follows the typical clinical pathway.",
+  "correctPercentile": 80,
+  "topic": "Acute coronary syndrome",
+  "title": "Acute coronary syndrome",
+  "system": "Cardiovascular System",
+  "subject": "Cardiology",
+  "peopleTaken": 500
+ },
+ {
+  "questionId": "us2",
+  "questionText": "A 22-year-old woman with known asthma presents with worsening wheeze, unable to complete sentences, SpO2 92% on air. Which of the following is the best next step / most likely diagnosis?",
+  "answerChoiceList": [
+   {
+    "choice": "Musculoskeletal chest pain",
+    "correctTaken": 12
+   },
+   {
+    "choice": "Acute severe asthma",
+    "correctTaken": 140
+   },
+   {
+    "choice": "Pulmonary embolism",
+    "correctTaken": 8
+   },
+   {
+    "choice": "Aortic dissection",
+    "correctTaken": 9
+   },
+   {
+    "choice": "Stable angina",
+    "correctTaken": 10
+   }
+  ],
+  "correctAnswer": "2",
+  "explanationText": "The correct answer is Acute severe asthma. Reasoning follows the typical clinical pathway.",
+  "correctPercentile": 50,
+  "topic": "Asthma exacerbation",
+  "title": "Asthma exacerbation",
+  "system": "Pulmonary & Critical Care",
+  "subject": "Respiratory",
+  "peopleTaken": 513
+ },
+ {
+  "questionId": "us3",
+  "questionText": "A 58-year-old man with alcohol excess presents with haematemesis and melaena, HR 110, BP 96/60. Which of the following is the best next step / most likely diagnosis?",
+  "answerChoiceList": [
+   {
+    "choice": "Pericarditis",
+    "correctTaken": 12
+   },
+   {
+    "choice": "Variceal haemorrhage",
+    "correctTaken": 140
+   },
+   {
+    "choice": "Aortic dissection",
+    "correctTaken": 8
+   },
+   {
+    "choice": "Stable angina",
+    "correctTaken": 9
+   },
+   {
+    "choice": "Costochondritis",
+    "correctTaken": 10
+   }
+  ],
+  "correctAnswer": "2",
+  "explanationText": "The correct answer is Variceal haemorrhage. Reasoning follows the typical clinical pathway.",
+  "correctPercentile": 30,
+  "topic": "Upper GI bleed",
+  "title": "Upper GI bleed",
+  "system": "Gastrointestinal & Nutrition",
+  "subject": "Gastroenterology",
+  "peopleTaken": 526
+ },
+ {
+  "questionId": "us4",
+  "questionText": "A 19-year-old with T1DM presents drowsy, Kussmaul breathing, ketones +++, glucose 28 mmol/L. Which of the following is the best next step / most likely diagnosis?",
+  "answerChoiceList": [
+   {
+    "choice": "Pulmonary embolism",
+    "correctTaken": 12
+   },
+   {
+    "choice": "Diabetic ketoacidosis",
+    "correctTaken": 140
+   },
+   {
+    "choice": "Stable angina",
+    "correctTaken": 8
+   },
+   {
+    "choice": "Costochondritis",
+    "correctTaken": 9
+   },
+   {
+    "choice": "Pneumonia",
+    "correctTaken": 10
+   }
+  ],
+  "correctAnswer": "2",
+  "explanationText": "The correct answer is Diabetic ketoacidosis. Reasoning follows the typical clinical pathway.",
+  "correctPercentile": 80,
+  "topic": "Diabetic emergency",
+  "title": "Diabetic emergency",
+  "system": "Endocrine, Diabetes & Metabolism",
+  "subject": "Endocrinology",
+  "peopleTaken": 539
+ },
+ {
+  "questionId": "us5",
+  "questionText": "A 72-year-old presents with sudden right-sided weakness and expressive dysphasia, onset 90 minutes ago. Which of the following is the best next step / most likely diagnosis?",
+  "answerChoiceList": [
+   {
+    "choice": "Aortic dissection",
+    "correctTaken": 12
+   },
+   {
+    "choice": "Ischaemic stroke",
+    "correctTaken": 140
+   },
+   {
+    "choice": "Costochondritis",
+    "correctTaken": 8
+   },
+   {
+    "choice": "Pneumonia",
+    "correctTaken": 9
+   },
+   {
+    "choice": "Gastro-oesophageal reflux disease",
+    "correctTaken": 10
+   }
+  ],
+  "correctAnswer": "2",
+  "explanationText": "The correct answer is Ischaemic stroke. Reasoning follows the typical clinical pathway.",
+  "correctPercentile": 50,
+  "topic": "Acute stroke",
+  "title": "Acute stroke",
+  "system": "Nervous System",
+  "subject": "Neurology",
+  "peopleTaken": 552
+ },
+ {
+  "questionId": "us6",
+  "questionText": "An 80-year-old on ramipril presents with reduced urine output and creatinine rise after a diarrhoeal illness. Which of the following is the best next step / most likely diagnosis?",
+  "answerChoiceList": [
+   {
+    "choice": "Stable angina",
+    "correctTaken": 12
+   },
+   {
+    "choice": "Pre-renal acute kidney injury",
+    "correctTaken": 140
+   },
+   {
+    "choice": "Pneumonia",
+    "correctTaken": 8
+   },
+   {
+    "choice": "Gastro-oesophageal reflux disease",
+    "correctTaken": 9
+   },
+   {
+    "choice": "Musculoskeletal chest pain",
+    "correctTaken": 10
+   }
+  ],
+  "correctAnswer": "2",
+  "explanationText": "The correct answer is Pre-renal acute kidney injury. Reasoning follows the typical clinical pathway.",
+  "correctPercentile": 30,
+  "topic": "AKI",
+  "title": "AKI",
+  "system": "Renal, Urinary Systems & Electrolytes",
+  "subject": "Renal",
+  "peopleTaken": 565
+ },
+ {
+  "questionId": "us7",
+  "questionText": "A 35-year-old vegetarian woman has fatigue, glossitis, MCV 110 fL and low B12. Which of the following is the best next step / most likely diagnosis?",
+  "answerChoiceList": [
+   {
+    "choice": "Costochondritis",
+    "correctTaken": 12
+   },
+   {
+    "choice": "Megaloblastic anaemia",
+    "correctTaken": 140
+   },
+   {
+    "choice": "Gastro-oesophageal reflux disease",
+    "correctTaken": 8
+   },
+   {
+    "choice": "Musculoskeletal chest pain",
+    "correctTaken": 9
+   },
+   {
+    "choice": "Pericarditis",
+    "correctTaken": 10
+   }
+  ],
+  "correctAnswer": "2",
+  "explanationText": "The correct answer is Megaloblastic anaemia. Reasoning follows the typical clinical pathway.",
+  "correctPercentile": 80,
+  "topic": "Anaemia",
+  "title": "Anaemia",
+  "system": "Hematology & Oncology",
+  "subject": "Haematology",
+  "peopleTaken": 578
+ },
+ {
+  "questionId": "us8",
+  "questionText": "A 70-year-old care-home resident has fever, confusion, HR 120, BP 88/50 and a productive cough. Which of the following is the best next step / most likely diagnosis?",
+  "answerChoiceList": [
+   {
+    "choice": "Pneumonia",
+    "correctTaken": 12
+   },
+   {
+    "choice": "Septic shock",
+    "correctTaken": 140
+   },
+   {
+    "choice": "Musculoskeletal chest pain",
+    "correctTaken": 8
+   },
+   {
+    "choice": "Pericarditis",
+    "correctTaken": 9
+   },
+   {
+    "choice": "Pulmonary embolism",
+    "correctTaken": 10
+   }
+  ],
+  "correctAnswer": "2",
+  "explanationText": "The correct answer is Septic shock. Reasoning follows the typical clinical pathway.",
+  "correctPercentile": 50,
+  "topic": "Sepsis",
+  "title": "Sepsis",
+  "system": "Infectious Diseases",
+  "subject": "Infectious Disease",
+  "peopleTaken": 591
+ }
+]

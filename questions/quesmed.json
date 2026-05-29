@@ -1,0 +1,322 @@
+[
+ {
+  "id": "qm1",
+  "question": "A 65-year-old man presents with central crushing chest pain radiating to the left arm, sweating and nausea for 40 minutes. What is the most likely diagnosis?",
+  "choices": [
+   {
+    "name": "Myocardial infarction",
+    "answer": true,
+    "explanation": "Classic presentation.",
+    "votes": 100
+   },
+   {
+    "name": "Gastro-oesophageal reflux disease",
+    "answer": false,
+    "votes": 10
+   },
+   {
+    "name": "Musculoskeletal chest pain",
+    "answer": false,
+    "votes": 13
+   },
+   {
+    "name": "Pericarditis",
+    "answer": false,
+    "votes": 16
+   },
+   {
+    "name": "Pulmonary embolism",
+    "answer": false,
+    "votes": 19
+   }
+  ],
+  "learningPoint": "Key learning point about Acute coronary syndrome: recognise the hallmark features and act on red flags.",
+  "difficulty": 1,
+  "presentations": [
+   {
+    "name": "Cardiology"
+   }
+  ],
+  "totalVotes": 180
+ },
+ {
+  "id": "qm2",
+  "question": "A 22-year-old woman with known asthma presents with worsening wheeze, unable to complete sentences, SpO2 92% on air. What is the most likely diagnosis?",
+  "choices": [
+   {
+    "name": "Acute severe asthma",
+    "answer": true,
+    "explanation": "Classic presentation.",
+    "votes": 107
+   },
+   {
+    "name": "Musculoskeletal chest pain",
+    "answer": false,
+    "votes": 10
+   },
+   {
+    "name": "Pericarditis",
+    "answer": false,
+    "votes": 13
+   },
+   {
+    "name": "Pulmonary embolism",
+    "answer": false,
+    "votes": 16
+   },
+   {
+    "name": "Aortic dissection",
+    "answer": false,
+    "votes": 19
+   }
+  ],
+  "learningPoint": "Key learning point about Asthma exacerbation: recognise the hallmark features and act on red flags.",
+  "difficulty": 2,
+  "presentations": [
+   {
+    "name": "Respiratory"
+   }
+  ],
+  "totalVotes": 191
+ },
+ {
+  "id": "qm3",
+  "question": "A 58-year-old man with alcohol excess presents with haematemesis and melaena, HR 110, BP 96/60. What is the most likely diagnosis?",
+  "choices": [
+   {
+    "name": "Variceal haemorrhage",
+    "answer": true,
+    "explanation": "Classic presentation.",
+    "votes": 114
+   },
+   {
+    "name": "Pericarditis",
+    "answer": false,
+    "votes": 10
+   },
+   {
+    "name": "Pulmonary embolism",
+    "answer": false,
+    "votes": 13
+   },
+   {
+    "name": "Aortic dissection",
+    "answer": false,
+    "votes": 16
+   },
+   {
+    "name": "Stable angina",
+    "answer": false,
+    "votes": 19
+   }
+  ],
+  "learningPoint": "Key learning point about Upper GI bleed: recognise the hallmark features and act on red flags.",
+  "difficulty": 3,
+  "presentations": [
+   {
+    "name": "Gastroenterology"
+   }
+  ],
+  "totalVotes": 202
+ },
+ {
+  "id": "qm4",
+  "question": "A 19-year-old with T1DM presents drowsy, Kussmaul breathing, ketones +++, glucose 28 mmol/L. What is the most likely diagnosis?",
+  "choices": [
+   {
+    "name": "Diabetic ketoacidosis",
+    "answer": true,
+    "explanation": "Classic presentation.",
+    "votes": 121
+   },
+   {
+    "name": "Pulmonary embolism",
+    "answer": false,
+    "votes": 10
+   },
+   {
+    "name": "Aortic dissection",
+    "answer": false,
+    "votes": 13
+   },
+   {
+    "name": "Stable angina",
+    "answer": false,
+    "votes": 16
+   },
+   {
+    "name": "Costochondritis",
+    "answer": false,
+    "votes": 19
+   }
+  ],
+  "learningPoint": "Key learning point about Diabetic emergency: recognise the hallmark features and act on red flags.",
+  "difficulty": 1,
+  "presentations": [
+   {
+    "name": "Endocrinology"
+   }
+  ],
+  "totalVotes": 213
+ },
+ {
+  "id": "qm5",
+  "question": "A 72-year-old presents with sudden right-sided weakness and expressive dysphasia, onset 90 minutes ago. What is the most likely diagnosis?",
+  "choices": [
+   {
+    "name": "Ischaemic stroke",
+    "answer": true,
+    "explanation": "Classic presentation.",
+    "votes": 128
+   },
+   {
+    "name": "Aortic dissection",
+    "answer": false,
+    "votes": 10
+   },
+   {
+    "name": "Stable angina",
+    "answer": false,
+    "votes": 13
+   },
+   {
+    "name": "Costochondritis",
+    "answer": false,
+    "votes": 16
+   },
+   {
+    "name": "Pneumonia",
+    "answer": false,
+    "votes": 19
+   }
+  ],
+  "learningPoint": "Key learning point about Acute stroke: recognise the hallmark features and act on red flags.",
+  "difficulty": 2,
+  "presentations": [
+   {
+    "name": "Neurology"
+   }
+  ],
+  "totalVotes": 224
+ },
+ {
+  "id": "qm6",
+  "question": "An 80-year-old on ramipril presents with reduced urine output and creatinine rise after a diarrhoeal illness. What is the most likely diagnosis?",
+  "choices": [
+   {
+    "name": "Pre-renal acute kidney injury",
+    "answer": true,
+    "explanation": "Classic presentation.",
+    "votes": 135
+   },
+   {
+    "name": "Stable angina",
+    "answer": false,
+    "votes": 10
+   },
+   {
+    "name": "Costochondritis",
+    "answer": false,
+    "votes": 13
+   },
+   {
+    "name": "Pneumonia",
+    "answer": false,
+    "votes": 16
+   },
+   {
+    "name": "Gastro-oesophageal reflux disease",
+    "answer": false,
+    "votes": 19
+   }
+  ],
+  "learningPoint": "Key learning point about AKI: recognise the hallmark features and act on red flags.",
+  "difficulty": 3,
+  "presentations": [
+   {
+    "name": "Renal"
+   }
+  ],
+  "totalVotes": 235
+ },
+ {
+  "id": "qm7",
+  "question": "A 35-year-old vegetarian woman has fatigue, glossitis, MCV 110 fL and low B12. What is the most likely diagnosis?",
+  "choices": [
+   {
+    "name": "Megaloblastic anaemia",
+    "answer": true,
+    "explanation": "Classic presentation.",
+    "votes": 142
+   },
+   {
+    "name": "Costochondritis",
+    "answer": false,
+    "votes": 10
+   },
+   {
+    "name": "Pneumonia",
+    "answer": false,
+    "votes": 13
+   },
+   {
+    "name": "Gastro-oesophageal reflux disease",
+    "answer": false,
+    "votes": 16
+   },
+   {
+    "name": "Musculoskeletal chest pain",
+    "answer": false,
+    "votes": 19
+   }
+  ],
+  "learningPoint": "Key learning point about Anaemia: recognise the hallmark features and act on red flags.",
+  "difficulty": 1,
+  "presentations": [
+   {
+    "name": "Haematology"
+   }
+  ],
+  "totalVotes": 246
+ },
+ {
+  "id": "qm8",
+  "question": "A 70-year-old care-home resident has fever, confusion, HR 120, BP 88/50 and a productive cough. What is the most likely diagnosis?",
+  "choices": [
+   {
+    "name": "Septic shock",
+    "answer": true,
+    "explanation": "Classic presentation.",
+    "votes": 149
+   },
+   {
+    "name": "Pneumonia",
+    "answer": false,
+    "votes": 10
+   },
+   {
+    "name": "Gastro-oesophageal reflux disease",
+    "answer": false,
+    "votes": 13
+   },
+   {
+    "name": "Musculoskeletal chest pain",
+    "answer": false,
+    "votes": 16
+   },
+   {
+    "name": "Pericarditis",
+    "answer": false,
+    "votes": 19
+   }
+  ],
+  "learningPoint": "Key learning point about Sepsis: recognise the hallmark features and act on red flags.",
+  "difficulty": 2,
+  "presentations": [
+   {
+    "name": "Infectious Disease"
+   }
+  ],
+  "totalVotes": 257
+ }
+]

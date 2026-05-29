@@ -1,0 +1,50 @@
+[
+ {
+  "slug": "chest-pain-history",
+  "name": "Chest Pain History",
+  "topic": "Cardiology",
+  "category": "History",
+  "difficulty": 1,
+  "duration": 8
+ },
+ {
+  "slug": "breathlessness-exam",
+  "name": "Respiratory Examination",
+  "topic": "Respiratory",
+  "category": "Examination",
+  "difficulty": 2,
+  "duration": 8
+ },
+ {
+  "slug": "abdominal-pain",
+  "name": "Abdominal Pain Assessment",
+  "topic": "Gastroenterology",
+  "category": "History",
+  "difficulty": 3,
+  "duration": 8
+ },
+ {
+  "slug": "diabetes-counselling",
+  "name": "Diabetes Counselling",
+  "topic": "Endocrinology",
+  "category": "Communication",
+  "difficulty": 1,
+  "duration": 8
+ },
+ {
+  "slug": "neuro-exam",
+  "name": "Cranial Nerve Examination",
+  "topic": "Neurology",
+  "category": "Examination",
+  "difficulty": 2,
+  "duration": 8
+ },
+ {
+  "slug": "breaking-bad-news",
+  "name": "Breaking Bad News",
+  "topic": "Ethics & Communication",
+  "category": "Communication",
+  "difficulty": 3,
+  "duration": 8
+ }
+]

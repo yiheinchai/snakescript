@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "inline.snakescript",
+  "injectionSelector": "L:text.html.basic -comment -string, L:text.html.derivative -comment -string",
+  "patterns": [{ "include": "#snakescriptBlock" }],
+  "repository": {
+    "snakescriptBlock": {
+      "begin": "(?i)(<)(script)\\b(?=[^>]*\\btype\\s*=\\s*(['\"])(?:text|application)/(?:python|snakescript)\\3)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.html" },
+        "2": { "name": "entity.name.tag.script.html" }
+      },
+      "end": "(?i)(</)(script)\\s*(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.html" },
+        "2": { "name": "entity.name.tag.script.html" },
+        "3": { "name": "punctuation.definition.tag.end.html" }
+      },
+      "patterns": [
+        {
+          "comment": "opening tag attributes, highlighted as HTML",
+          "begin": "(?<=<script)",
+          "end": "(>)",
+          "endCaptures": { "1": { "name": "punctuation.definition.tag.end.html" } },
+          "patterns": [{ "include": "text.html.basic#attribute" }]
+        },
+        {
+          "comment": "tag body: base Python TextMate layer (strings, keywords, numbers, comments, operators). Identifier roles are refined by the semantic token provider in extension.js.",
+          "begin": "(?<=>)",
+          "end": "(?=</script>)",
+          "contentName": "meta.embedded.block.python",
+          "patterns": [{ "include": "source.python" }]
+        }
+      ]
+    }
+  }
+}
