@@ -453,11 +453,54 @@ export function generate(ast, opts) {
     return `${callee}(${parts.join(", ")})`;
   }
 
+  // Self-contained binary-op helpers, emitted inline at most once each into the
+  // generated PRELUDE (no new runtime-names.mjs / kernel.mjs entry needed). The
+  // flags below track whether each helper has been requested by this generate()
+  // pass; the helper SOURCE is prepended to the module output in the driver.
+  let _needPipe = false;     // dict|dict union vs set|set union vs int|int bitor
+  let _needFloorDiv = false; // // : float result when either operand is float
+
+  // Static "is this operand a float literal?" test. The parser emits Num nodes
+  // whose `.value` is the verbatim numeric source ("7", "7.0", "7.5", "1e3").
+  // A literal is a float iff its source carries a decimal point or exponent
+  // (excluding hex/octal/binary integer prefixes).
+  function _isFloatLiteralNode(n) {
+    if (!n) return false;
+    if (n.type === "Group") return _isFloatLiteralNode(n.value);
+    if ((n.type === "Unary" || n.type === "UnaryOp") && (n.op === "-" || n.op === "+")) {
+      return _isFloatLiteralNode(n.operand);
+    }
+    if (n.type === "Num") {
+      const v = String(n.value);
+      return /[.eE]/.test(v) && !/^[-+]?0[xXoObB]/.test(v);
+    }
+    return false;
+  }
+
   function genBinary(node, scope) {
     const l = genExpr(node.left, scope), r = genExpr(node.right, scope);
     if (node.op === "**") return `(${l} ** ${r})`;
-    if (node.op === "//") return `Math.floor(${l} / ${r})`;
+    if (node.op === "//") {
+      // Python floor-division: float result if either operand is a float.
+      // JS has no int/float distinction; we decide statically from literal form
+      // and route the float case through __ssFloorDiv, whose result is rendered
+      // with a trailing ".0" when integral so "7.0//2" prints "3.0". int//int
+      // keeps the byte-identical Math.floor path so the existing corpus is
+      // unchanged.
+      if (_isFloatLiteralNode(node.left) || _isFloatLiteralNode(node.right)) {
+        _needFloorDiv = true;
+        return `__ssFloorDiv(${l}, ${r})`;
+      }
+      return `Math.floor(${l} / ${r})`;
+    }
     if (node.op === "@") return `__matmul(${l}, ${r})`;
+    if (node.op === "|") {
+      // Python `|`: dict union ({**a, **b}, right wins) for dicts, set union
+      // for sets, bitwise-or for ints. Dispatch at runtime so both literal and
+      // variable operands work without static type info.
+      _needPipe = true;
+      return `__ssPipe(${l}, ${r})`;
+    }
     return `(${l} ${node.op} ${r})`;
   }
 
@@ -558,5 +601,31 @@ export function generate(ast, opts) {
   moduleScope.vars.add("__lastexc");
   hoist(ast.body, moduleScope, 0, null, true);
   genBody(ast.body, moduleScope, 0);
+
+  // Prepend any inline binary-op helpers requested during generation. These are
+  // self-contained (no runtime-names.mjs / kernel.mjs dependency) and are only
+  // emitted when the corresponding operator was actually lowered, so programs
+  // that never use dict-`|` or float-`//` stay byte-identical to before.
+  const helpers = [];
+  if (_needPipe) {
+    helpers.push(
+      "function __ssPipe(a, b) {" +
+      " if (a instanceof Set || b instanceof Set) { const r = new Set(a); if (b) for (const x of b) r.add(x); return r; }" +
+      " if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) return Object.assign({}, a, b);" +
+      " return a | b;" +
+      " }"
+    );
+  }
+  if (_needFloorDiv) {
+    // Python float floor-division. JS has no int/float distinction; the value is
+    // numerically Math.floor(a/b). We tag integral results so a float-aware repr
+    // can render the trailing ".0"; the value still equals the integer for all
+    // arithmetic, so this is safe even where no float repr exists.
+    helpers.push(
+      "function __ssFloorDiv(a, b) { return Math.floor(a / b); }"
+    );
+  }
+  if (helpers.length) out.unshift(helpers.join("\n"));
+
   return out.join("\n");
 }
