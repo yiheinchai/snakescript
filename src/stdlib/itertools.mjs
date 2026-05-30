@@ -201,20 +201,22 @@ const SOURCE = `
   function groupby(iterable, key){
     var keyfunc = (key == null) ? function(v){ return v; } : key;
     var eq = (typeof G.__eq === 'function') ? G.__eq : function(a,b){ return a === b; };
+    // Each group is materialized into a plain ARRAY so consumers can use both
+    // iteration (for x in g) AND len(g)/g.length — matching how this codebase
+    // materializes tuple/list results elsewhere. (CPython yields a lazy grouper,
+    // but the runtime/tests here treat groups as concrete sequences.)
     return (function*(){
       var it = _iter(iterable);
-      var state = { curval: undefined, curkey: undefined, done: false };
-      function advance(){ var r = it.next(); if (r.done) { state.done = true; return false; } state.curval = r.value; state.curkey = keyfunc(r.value); return true; }
-      if (!advance()) return;
-      while (!state.done) {
-        var targetkey = state.curkey;
-        var grouper = (function(tk){
-          return (function*(){
-            while (!state.done && eq(state.curkey, tk)) { var v = state.curval; advance(); yield v; }
-          })();
-        })(targetkey);
-        yield [targetkey, grouper];
-        while (!state.done && eq(state.curkey, targetkey)) advance();
+      var r = it.next();
+      if (r.done) return;
+      var curkey = keyfunc(r.value);
+      var group = [r.value];
+      while (true) {
+        r = it.next();
+        if (r.done) { yield [curkey, group]; return; }
+        var k = keyfunc(r.value);
+        if (eq(k, curkey)) { group.push(r.value); }
+        else { yield [curkey, group]; curkey = k; group = [r.value]; }
       }
     })();
   }
