@@ -2,10 +2,8 @@
 // Assemble: combine chunks/chunk*.py into one snakescript block and inject it into
 // index.html (built from index.original.html), replacing the original <script> JS.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { createRequire } from "node:module";
 
-const require = createRequire(import.meta.url);
-const ss = require("./src/snakescript.js");
+const ss = await import("./src/index.mjs");
 
 const N = 15;
 const parts = [];
@@ -40,7 +38,7 @@ const pre = orig.slice(0, openIdx);
 const post = orig.slice(closeIdx + "</script>".length);
 
 const injected =
-  '<script src="src/snakescript.js"></script>\n' +
+  '<script type="module" src="src/index.mjs"></script>\n' +
   '<script type="text/python">\n' +
   python +
   "\n</script>";

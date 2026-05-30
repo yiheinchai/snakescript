@@ -1,11 +1,5 @@
 // Behavior tests: transpile snakescript, run the JS, assert results.
-import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-
-const require = createRequire(import.meta.url);
-const here = dirname(fileURLToPath(import.meta.url));
-const ss = require(join(here, "..", "src", "snakescript.js"));
+import * as ss from "../src/index.mjs";
 
 let pass = 0, fail = 0;
 const fails = [];

@@ -58,9 +58,12 @@
   </section>
 </main>
 
-<script src="src/snakescript.js"></script>
+<script type="module">
+import * as snakescript from "./src/index.mjs";
+window.snakescript = snakescript;
+</script>
 <script>
-const SNAKE_URL = new URL("src/snakescript.js", location.href).href;
+const SNAKE_URL = new URL("src/index.mjs", location.href).href;
 const srcEl = document.getElementById("src");
 const statusEl = document.getElementById("status");
 const previewEl = document.getElementById("preview");
@@ -129,7 +132,7 @@ function buildSrcdoc() {
   return [
     "<!doctype html><html><head><meta charset='utf-8'>",
     "<style>body{font-family:system-ui,sans-serif;margin:0;padding:18px;color:#111}button{font:inherit;margin:4px 6px 0 0;padding:6px 12px;border:1px solid #ccc;border-radius:6px;background:#f6f6f6;cursor:pointer}</style>",
-    "<scr" + "ipt src='" + SNAKE_URL + "'></scr" + "ipt>",
+    "<scr" + "ipt type='module'>import * as s from '" + SNAKE_URL + "'; window.snakescript = s;</scr" + "ipt>",
     "</head><body><div id='app'></div>",
     "<scr" + "ipt>",
     "window.addEventListener('message', function (e) {",

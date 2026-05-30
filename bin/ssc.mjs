@@ -1,13 +1,11 @@
 #!/usr/bin/env node
 // snakescript CLI: transpile .py -> .js, or --run to execute.
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
-const ss = require(join(here, "..", "src", "snakescript.js"));
+const ss = await import(join(here, "..", "src", "index.mjs"));
 
 const args = process.argv.slice(2);
 const doRun = args.includes("--run");

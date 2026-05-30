@@ -5,9 +5,10 @@
   "bin": { "ssc": "bin/ssc.mjs" },
   "scripts": {
     "test": "node test/transpiler.test.mjs",
+    "test:all": "node test/run-all.mjs",
     "build": "node build.mjs",
     "verify": "node test/verify.mjs",
-    "serve": "python3 -m http.server 8000"
+    "serve": "node dev.mjs"
   },
   "keywords": ["python", "javascript", "transpiler", "browser", "dom"],
   "repository": { "type": "git", "url": "https://github.com/yiheinchai/snakescript.git" },
